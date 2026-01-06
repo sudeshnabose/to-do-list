@@ -1,0 +1,51 @@
+<div class="container">
+    <div>
+        <h1>To Do List</h1>
+        <div>
+            <input type="text" placeholder="Add a new task" [formControl]="taskInput">
+            <input type="text" placeholder="Add a new description" [formControl]="descriptionInput">
+            <input type="text" placeholder="Add a new due date" [formControl]="dueDateInput">
+            <button class="add-button" (click)="addTask()">Add</button>
+        </div>
+
+        <div class="card-container" *ngFor="let task of data(); let i = index">
+            <div class="checkbox-container">
+                <input type="checkbox" [checked]="task.checkbox" (change)="toggleCheckbox(i)">
+            </div>
+
+            <div class="card-content">
+                <span>{{ task.task }}</span>
+                <span>{{ task.description }}</span>
+                <span>{{ task.dueDate }}</span>
+            </div>
+        </div>
+        <button>Delete</button>
+        <button>Edit</button>
+        <button>Complete</button>
+        <button>Incomplete</button>
+        <button>Delete All</button>
+        <button>Delete Completed</button>
+        <button>Delete Incomplete</button>
+        <button>Delete All Completed</button>
+        <button>Delete All Incomplete</button>
+        <button>Delete All</button>
+    </div>
+    <div>
+        <h1>Completed Tasks</h1>
+        <span *ngIf="isChecked()">
+            <div class="card-container" *ngFor="let task of data(); let i = index">
+                <div class="card-content">
+                    <span>{{ task.task }}</span>
+                    <span>{{ task.description }}</span>
+                    <span>{{ task.dueDate }}</span>
+                </div>
+            </div>
+        </span>
+        <button>Delete All</button>
+        <button>Delete Completed</button>
+        <button>Delete Incomplete</button>
+        <button>Delete All Completed</button>
+        <button>Delete All Incomplete</button>
+        <button>Delete All</button>
+    </div>
+</div>
