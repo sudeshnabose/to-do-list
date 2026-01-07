@@ -1,10 +1,15 @@
 <div class="container">
-    <div>
-        <h1>To Do List</h1>
-        <div>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <!-- <div> -->
+    <div class="todo-container">
+        <h1 class="header-text">To Do List</h1>
+        <div class="input-container">
+            <span class="input-text">Task name</span>
             <input type="text" placeholder="Add a new task" [formControl]="taskInput">
+            <span class="input-text">Description</span>
             <input type="text" placeholder="Add a new description" [formControl]="descriptionInput">
-            <input type="text" placeholder="Add a new due date" [formControl]="dueDateInput">
+            <span class="input-text">Date</span>
+            <input type="date" placeholder="Add a new due date" [formControl]="dueDateInput">
             <button class="add-button" (click)="addTask()">Add</button>
         </div>
 
@@ -12,40 +17,30 @@
             <div class="checkbox-container">
                 <input type="checkbox" [checked]="task.checkbox" (change)="toggleCheckbox(i)">
             </div>
-
             <div class="card-content">
                 <span>{{ task.task }}</span>
                 <span>{{ task.description }}</span>
                 <span>{{ task.dueDate }}</span>
             </div>
+            <div class="buttons-control">
+                <button><mat-icon>delete</mat-icon></button>
+                <button><mat-icon>create</mat-icon></button>
+            </div>
         </div>
-        <button>Delete</button>
-        <button>Edit</button>
-        <button>Complete</button>
-        <button>Incomplete</button>
-        <button>Delete All</button>
-        <button>Delete Completed</button>
-        <button>Delete Incomplete</button>
-        <button>Delete All Completed</button>
-        <button>Delete All Incomplete</button>
-        <button>Delete All</button>
     </div>
-    <div>
-        <h1>Completed Tasks</h1>
-        <span *ngIf="isChecked()">
+    <!-- </div> -->
+    <!-- <div> -->
+    <div class="completed-container" *ngIf="isChecked()">
+        <h1 class="header-text">Completed Tasks</h1>
+        <span>
             <div class="card-container" *ngFor="let task of data(); let i = index">
                 <div class="card-content">
                     <span>{{ task.task }}</span>
                     <span>{{ task.description }}</span>
                     <span>{{ task.dueDate }}</span>
                 </div>
+                <div><button><mat-icon>delete</mat-icon></button></div>
             </div>
         </span>
-        <button>Delete All</button>
-        <button>Delete Completed</button>
-        <button>Delete Incomplete</button>
-        <button>Delete All Completed</button>
-        <button>Delete All Incomplete</button>
-        <button>Delete All</button>
     </div>
 </div>
