@@ -1,10 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import {MatIconModule} from '@angular/material/icon'
 
 @Component({
   selector: 'app-home-page',
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, MatIconModule],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
